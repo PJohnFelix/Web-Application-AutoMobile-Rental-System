@@ -1,0 +1,44 @@
+<div class="history-container">
+    <h2>Booking History</h2>
+  
+    <!-- Display the logged-in email or login prompt -->
+    <p *ngIf="userEmail && userEmail !== 'Guest'; else notLoggedIn">
+      <strong>User:</strong> {{ userEmail }}
+    </p>
+    <ng-template #notLoggedIn>
+      <p class="error-message">Please <a routerLink="/login">log in</a> to view your booking history.</p>
+    </ng-template>
+  
+    <!-- Display loading indicator -->
+    <p *ngIf="isLoading" class="loading">Loading bookings...</p>
+  
+    <!-- Display error message -->
+    <p *ngIf="errorMessage && !isLoading" class="error-message">{{ errorMessage }}</p>
+  
+    <!-- Display bookings -->
+    <div *ngIf="!isLoading && !errorMessage && bookings.length > 0; else noHistory">
+      <div *ngFor="let booking of bookings" class="booking-card">
+        <h3>Booking ID: {{ booking._id }}</h3>
+        <p><strong>Booked on:</strong> {{ booking.createdAt | date:'medium' }}</p>
+        <h4>Vehicle(s):</h4>
+        <ul>
+          <li *ngFor="let item of booking.cart">
+            {{ item.name }} - {{ item.price }} (With Driver: {{ item.withDriver ? 'Yes' : 'No' }})
+          </li>
+        </ul>
+        <h4>Trip Details:</h4>
+        <p><strong>From:</strong> {{ booking.tripDetails.from }}</p>
+        <p><strong>To:</strong> {{ booking.tripDetails.to }}</p>
+        <p><strong>Trip Type:</strong> {{ booking.tripDetails.tripType }}</p>
+        <p><strong>Date:</strong> {{ booking.tripDetails.date }}</p>
+        <p><strong>Days:</strong> {{ booking.tripDetails.days }}</p>
+        <p><strong>Total Price:</strong> ₹{{ booking.totalPrice.toLocaleString() }}</p>
+        <p><strong>Payment Status:</strong> {{ booking.payment_status }}</p>
+      </div>
+    </div>
+  
+    <!-- Shown when no bookings -->
+    <ng-template #noHistory>
+      <p *ngIf="!isLoading && !errorMessage">No booking history available.</p>
+    </ng-template>
+  </div>

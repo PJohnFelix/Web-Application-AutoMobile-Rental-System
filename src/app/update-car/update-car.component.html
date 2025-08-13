@@ -1,0 +1,50 @@
+<div class="top-menu">
+  <a routerLink="/view-user">View Users</a>
+  <a routerLink="/manage-user">Update/Delete Users</a>
+  <a routerLink="/update-car">Update Cars</a>
+</div>
+
+<div class="content px-4 py-8">
+  <h1 class="text-2xl font-bold mb-4">Update Cars</h1>
+  <p class="mb-6">Manage car details and their booking status.</p>
+
+  <div class="overflow-x-auto">
+    <table class="w-full border-collapse bg-white shadow-md rounded-lg">
+      <thead>
+        <tr class="bg-gray-200">
+          <th class="p-3 text-left">Name</th>
+          <th class="p-3 text-left">Price</th>
+          <th class="p-3 text-left">Image</th>
+          <th class="p-3 text-left">Features</th>
+          <th class="p-3 text-left">Description</th>
+          <th class="p-3 text-left">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let car of cars" class="border-b">
+          <td class="p-3">{{ car.name }}</td>
+          <td class="p-3">{{ car.price }}</td>
+          <td class="p-3">
+            <img [src]="car.image" [alt]="car.name" class="w-24 h-16 object-cover rounded" />
+          </td>
+          <td class="p-3">
+            <span *ngFor="let feature of car.features; let isLast=last" class="mr-1">
+              {{ feature }}{{ isLast ? '' : ',' }}
+            </span>
+          </td>
+          <td class="p-3">{{ car.description }}</td>
+          <td class="p-3">
+            <div class="flex items-center gap-2">
+              <span [ngClass]="car.booked ? 'text-green-600' : 'text-red-600'">
+                {{ car.booked ? 'Available' : 'Booked' }}
+              </span>
+              <button class="btn-toggle" data-testid="toggle-status-btn" (click)="toggleBookedStatus(car)">
+                {{ car.booked ? 'Make Unavailable' : 'Make Available' }}
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

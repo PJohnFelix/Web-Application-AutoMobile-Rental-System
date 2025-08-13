@@ -1,0 +1,20 @@
+<div class="payment-options">
+    <h2>Choose Payment Method</h2>
+    <button (click)="onOfflineClick()">Offline Payment</button>
+  
+    <div class="online-payment-section">
+      <h3>Complete your payment</h3>
+      <p>Payment for: {{ userEmail }}</p>
+      <img src="Screenshot 2025-05-02 183042.png" alt="Payment Graphic" class="payment-image" />
+      <div class="payment-methods">
+        <button (click)="onPaymentMethodClick('QPay')" class="payment-btn">
+          <img src="https://via.placeholder.com/50x20?text=QPay" alt="QPay Logo" />
+          Pay with QPay
+        </button>
+        <button (click)="onPaymentMethodClick('Paytm')" class="payment-btn">
+          <img src="https://via.placeholder.com/50x20?text=Paytm" alt="Paytm Logo" />
+          Pay with Paytm
+        </button>
+      </div>
+    </div>
+</div>

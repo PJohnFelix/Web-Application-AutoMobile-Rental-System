@@ -1,0 +1,39 @@
+<div class="top-menu">
+  <a routerLink="/view-user">View Users</a>
+  <a routerLink="/manage-user">Update/Delete Users</a>
+  <a routerLink="/update-car">Update Cars</a>
+</div>
+
+<div class="content">
+  <h1>Registered Users</h1>
+
+  <table border="1" cellspacing="0" cellpadding="8" *ngIf="users.length > 0">
+    <thead>
+      <tr>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Gender</th>
+        <th>Terms Accepted</th>
+        <th>Actions</th> <!-- New column for buttons -->
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of users">
+        <td>{{ user.username }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.phone || 'N/A' }}</td>
+        <td>{{ user.gender || 'N/A' }}</td>
+        <td>{{ user.terms ? 'Yes' : 'No' }}</td>
+        <td>
+          
+          <button (click)="deleteUser(user.email)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="users.length === 0">
+    No users found.
+  </div>
+</div>

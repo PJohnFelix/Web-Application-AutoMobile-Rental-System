@@ -1,0 +1,18 @@
+<body>
+<h2>Choose Your Vehicle</h2>
+<div class="vehicle-container">
+  <div class="vehicle" *ngFor="let vehicle of vehicles" (click)="selectVehicle(vehicle)">
+    <img [src]="vehicle.image" [alt]="vehicle.name">
+    <p>{{ vehicle.name }}</p>
+  </div>
+</div>
+
+<div class="selected-vehicle-container">
+  <span class="material-icons selected-vehicle-icon" [innerText]="selectedVehicle ? selectedVehicle.icon : 'directions_car'"></span>
+  <h3>{{ selectedVehicle ? 'Selected Vehicle: ' + selectedVehicle.name : 'Selected Vehicle: None' }}</h3>
+</div>
+
+<button class="button primary" *ngIf="selectedVehicle" (click)="navigateToNext()"  [disabled]="!selectedVehicle">
+  Confirm Selection
+</button>
+</body>

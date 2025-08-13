@@ -1,0 +1,199 @@
+/* Base container styles */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+  background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+}
+
+/* Heading styles */
+h1 {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #111827;
+  text-align: center;
+  margin-bottom: 3.5rem;
+  letter-spacing: -0.025em;
+  background: linear-gradient(to right, #3b82f6, #10b981);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (min-width: 768px) {
+  h1 {
+      font-size: 3.5rem;
+  }
+}
+
+/* Section card styles */
+.bg-white {
+  background-color: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bg-white:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Subheading styles */
+h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 1.25rem;
+  position: relative;
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: -0.25rem;
+  left: 0;
+  width: 3rem;
+  height: 3px;
+  background: linear-gradient(to right, #3b82f6, #10b981);
+}
+
+/* Paragraph styles for trip details and cart items */
+p {
+  font-size: 1.1rem;
+  color: #6b7280;
+  line-height: 1.75;
+  margin-bottom: 0.75rem;
+}
+
+p strong {
+  color: #1f2937;
+  font-weight: 600;
+}
+
+/* Cart item styles */
+.flex.items-center {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 1.25rem 0;
+  transition: background-color 0.2s ease;
+}
+
+.flex.items-center:hover {
+  background-color: #f9fafb;
+}
+
+img {
+  width: 5rem;
+  height: 5rem;
+  object-fit: cover;
+  margin-right: 1.5rem;
+  border-radius: 0.5rem;
+  border: 2px solid #e5e7eb;
+}
+
+/* Cart item details */
+.text-lg.font-semibold {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.text-center.text-gray-600 {
+  text-align: center;
+  color: #6b7280;
+  font-size: 1.1rem;
+  padding: 1.25rem 0;
+}
+
+/* Total price section */
+.mt-4 {
+  margin-top: 1.25rem;
+}
+
+.mt-4 p {
+  font-size: 1.2rem;
+  color: #1f2937;
+}
+
+.mt-4 p strong {
+  font-weight: 700;
+  color: #3b82f6;
+}
+
+/* Confirm button styles */
+.mt-6 {
+  margin-top: 2rem;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.confirm-btn {
+  background: linear-gradient(90deg, #3b82f6, #10b981);
+  color: #ffffff;
+  padding: 0.875rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.confirm-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.confirm-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3);
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .container {
+      padding: 1.5rem;
+  }
+
+  h1 {
+      font-size: 2rem;
+  }
+
+  h2 {
+      font-size: 1.5rem;
+  }
+
+  .flex.items-center {
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+  }
+
+  img {
+      margin-bottom: 1rem;
+      margin-right: 0;
+  }
+
+  .confirm-btn {
+      width: 100%;
+      padding: 0.875rem;
+  }
+}
+
+/* Hover effects for images */
+img:hover {
+  transform: scale(1.1);
+  transition: transform 0.3s ease;
+  border-color: #3b82f6;
+}
+
+/* Ensure proper spacing for last cart item */
+.border-b:last-child {
+  border-bottom: none;
+}

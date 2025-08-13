@@ -1,0 +1,25 @@
+<div class="container mx-auto px-4 py-8">
+  <h1 class="section-header">SJ Travels - Luxury Cars</h1>
+  <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+    <div class="vehicle-card" *ngFor="let car of cars">
+      <img [src]="car.image" [alt]="car.name" class="vehicle-image" />
+      <div class="vehicle-info">
+        <h3 class="vehicle-title">{{ car.name }}</h3>
+        <div class="vehicle-features">
+          <span class="feature-tag" *ngFor="let feature of car.features">{{ feature }}</span>
+          <b>Price: {{ car.price }} per day</b>
+        </div>
+        <div class="vehicle-description">{{ car.description }}</div>
+        <ng-container *ngIf="car.booked === false; else bookNow">
+          <div class="flex flex-col items-center">
+            <button class="btn btn-unavailable" disabled>Unavailable</button>
+            <span class="text-sm text-gray-500 mt-2">Temporarily booked</span>
+          </div>
+        </ng-container>
+        <ng-template #bookNow>
+          <button class="btn btn-primary" (click)="addToCart(car)">Book Now</button>
+        </ng-template>
+      </div>
+    </div>
+  </section>
+</div>

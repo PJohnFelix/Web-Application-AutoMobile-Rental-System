@@ -1,0 +1,15 @@
+<div class="container mx-auto px-4 py-8">
+  <h1>Discover Our Premium Vans</h1>
+  <div class="van-container" *ngFor="let van of vans">
+    <h2>{{ van.name }}</h2>
+    <img [src]="van.image" [alt]="van.name" class="van-image" />
+    <div class="description">
+      <div class="features">
+        <span class="feature-tag" *ngFor="let feature of van.features">{{ feature }}</span>
+      </div>
+      <b>Price: {{ van.price }} per day</b>
+      <div>{{ van.description }}</div>
+    </div>
+    <button class="pay-button" (click)="addToCart(van.name, van.price, van.image)">Book Now</button>
+  </div>
+</div>

@@ -1,0 +1,126 @@
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centers the content vertically */
+    align-items: center; /* Centers the content horizontally */
+    min-height: 100vh;
+    background-image: url('/Loading Car Smoke GIF by MotionIsland.gif');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    font-family: Arial, sans-serif;
+    margin: 0; /* Remove default margin */
+    padding-top: 70px; /* Space for the fixed navbar */
+}
+
+.navbar {
+    display: flex;
+    justify-content: flex-start; /* Align items to start, handle right manually */
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #6d6d6d;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+
+.navbar button {
+    padding: 8px 15px;
+    background-color: #e0e0e0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-left: 10px;
+}
+
+.navbar button:hover {
+    background-color: #d0d0d0;
+}
+
+.gmail-dropdown {
+    position: absolute;
+    right: 20px; /* Position in the right corner */
+    cursor: pointer;
+}
+
+.gmail {
+    color: #007bff;
+    padding: 8px 15px;
+    position: relative;
+}
+
+.logout-box {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    border: 1px solid #ccc;
+    padding: 5px;
+    border-radius: 5px;
+    display: none;
+}
+
+.gmail-dropdown:hover .logout-box {
+    display: block;
+}
+
+.logout-btn {
+    padding: 5px 10px;
+    background-color: #dc3545;
+    color: rgb(28, 28, 28);
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.logout-btn:hover {
+    background-color: #c82333;
+}
+
+.container {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 300px;
+    margin-top: 0; /* Removed margin-top since padding-top handles spacing */
+}
+
+label {
+    font-size: 18px;
+    margin-top: 10px;
+    display: block;
+}
+
+select, input {
+    padding: 10px;
+    margin: 10px 0;
+    width: 100%;
+    font-size: 16px;
+}
+
+.button {
+    padding: 10px 20px;
+    background-color: #28a745;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 18px;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+}
+
+.button:hover {
+    background-color: #218838;
+}
+
+.date-fields {
+    display: 10px ;
+}

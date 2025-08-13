@@ -1,0 +1,41 @@
+<div class="container mx-auto px-4 py-8">
+    <h1 class="text-4xl md:text-5xl font-extrabold text-center text-gray-900 mb-12">Checkout</h1>
+  
+    <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+      <h2 class="text-2xl font-bold mb-4">Trip Details</h2>
+  
+      <!-- ✅ Display the logged-in email -->
+      <p><strong>Logged in as:</strong> {{ userEmail || 'Guest' }}</p>
+  
+      <p><strong>From:</strong> {{ tripDetails.from || 'N/A' }}</p>
+      <p><strong>To:</strong> {{ tripDetails.to || 'N/A' }}</p>
+      <p><strong>Trip Type:</strong> {{ tripDetails.tripType || 'N/A' }}</p>
+      <p *ngIf="tripDetails.tripType === 'single'"><strong>Date:</strong> {{ tripDetails.date || 'N/A' }}</p>
+      <p *ngIf="tripDetails.tripType === 'range'"><strong>Start Date:</strong> {{ tripDetails.startDate || 'N/A' }}</p>
+      <p *ngIf="tripDetails.tripType === 'range'"><strong>End Date:</strong> {{ tripDetails.endDate || 'N/A' }}</p>
+      <p><strong>Number of Days:</strong> {{ days }}</p>
+    </div>
+  
+    <div class="bg-white rounded-lg shadow-lg p-6">
+      <h2 class="text-2xl font-bold mb-4">Cart Items</h2>
+      <div *ngIf="cart.length === 0" class="text-center text-gray-600">
+        No items in cart.
+      </div>
+      <div *ngFor="let item of cart" class="flex items-center border-b py-4">
+        <img [src]="item.image" [alt]="item.name" class="w-16 h-16 object-cover mr-4" />
+        <div>
+          <h3 class="text-lg font-semibold">{{ item.name }}</h3>
+          <p>{{ item.price }} per day</p>
+          <p>{{ item.withDriver ? 'With Driver' : 'Without Driver' }}</p>
+        </div>
+      </div>
+      <div class="mt-4">
+        <p><strong>Total Vehicle Price (per day):</strong> {{ getFormattedTotalPrice() }}</p>
+        <p><strong>Total Cost (for {{ days }} {{ days === 1 ? 'day' : 'days' }}):</strong> {{ calculateTotalCost() }}</p>
+      </div>
+      <div class="mt-6 text-center">
+        <button (click)="confirmBooking()" class="confirm-btn">Confirm Booking</button>
+      </div>
+    </div>
+  </div>
+  

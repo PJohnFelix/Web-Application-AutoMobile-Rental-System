@@ -1,0 +1,46 @@
+<div class="top-menu">
+  <a routerLink="/view-user">View Users</a>
+  <a routerLink="/manage-user">Update/Delete Users</a>
+  <a routerLink="/update-car">Update Cars</a>
+</div>
+
+<div class="content">
+  <h1>Manage Bookings</h1>
+
+  <div *ngIf="isLoading" class="loading">Loading bookings...</div>
+
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+  <table class="booking-table" *ngIf="!isLoading && bookings.length > 0">
+    <thead>
+      <tr>
+        <th>Email</th>
+        <th>Trip Details</th>
+        <th>Total Price</th>
+        <th>Days</th>
+        <th>Payment Status</th>
+        <th>Created At</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let booking of bookings">
+        <td>{{ booking.email }}</td>
+        <td>{{ formatTripDetails(booking.tripDetails) }}</td>
+        <td>{{ booking.totalPrice | currency:'INR' }}</td>
+        <td>{{ booking.days }}</td>
+        <td>{{ booking.payment_status }}</td>
+        <td>{{ booking.createdAt | date:'medium' }}</td>
+        <td>
+          <button (click)="togglePaymentStatus(booking)">
+            {{ booking.payment_status === 'Paid' ? 'Mark as Not Paid' : 'Mark as Paid' }}
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!isLoading && bookings.length === 0" class="no-data">
+    No bookings found.
+  </div>
+</div>

@@ -1,0 +1,71 @@
+<div class="admin-container">
+    <!-- Top Menu -->
+    <div class="top-menu">
+      <a routerLink="/view-user" routerLinkActive="active">View Users</a>
+      <a routerLink="/manage-user" routerLinkActive="active">Manage Users</a>
+      <a routerLink="/update-car" routerLinkActive="active">Update Cars</a>
+    </div>
+  
+    <!-- Content -->
+    <div class="content">
+      <h1>Welcome to the Admin Panel</h1>
+      <h2>Today's Bookings</h2>
+  
+      <!-- Loading State -->
+      <div *ngIf="isLoading" class="loading">
+        <p>Loading bookings...</p>
+      </div>
+  
+      <!-- Error State -->
+      <div *ngIf="errorMessage" class="error">
+        {{ errorMessage }}
+      </div>
+  
+      <!-- Bookings Table -->
+      <div *ngIf="!isLoading && !errorMessage" class="bookings-list">
+        <table *ngIf="bookings.length > 0; else noBookings">
+          <thead>
+            <tr>
+              <th>Email</th>
+              <th>Trip Details</th>
+              <th>Total Price</th>
+              <th>Days</th>
+              <th>Payment Status</th>
+              <th>Created At</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let booking of bookings">
+              <td>{{ booking.email }}</td>
+              <td>
+                <!-- Display specific tripDetails properties or fallback -->
+                <span *ngIf="booking.tripDetails?.destination; else fallback">
+                  {{ booking.tripDetails.destination }}
+                  <br *ngIf="booking.tripDetails.startDate || booking.tripDetails.endDate" />
+                  <small *ngIf="booking.tripDetails.startDate">
+                    Start: {{ booking.tripDetails.startDate | date:'shortDate' }}
+                  </small>
+                  <br *ngIf="booking.tripDetails.startDate && booking.tripDetails.endDate" />
+                  <small *ngIf="booking.tripDetails.endDate">
+                    End: {{ booking.tripDetails.endDate | date:'shortDate' }}
+                  </small>
+                </span>
+                <ng-template #fallback>
+                  {{ formatTripDetails(booking.tripDetails) }}
+                </ng-template>
+              </td>
+              <td>{{ booking.totalPrice | currency:'INR' }}</td>
+              <td>{{ booking.days }}</td>
+              <td>{{ booking.payment_status || 'N/A' }}</td>
+              <td>{{ booking.createdAt | date:'medium' }}</td>
+            </tr>
+          </tbody>
+        </table>
+  
+        <!-- No Bookings Template -->
+        <ng-template #noBookings>
+          <p class="no-bookings">No bookings found for today.</p>
+        </ng-template>
+      </div>
+    </div>
+  </div>

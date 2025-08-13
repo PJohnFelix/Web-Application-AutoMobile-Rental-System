@@ -1,0 +1,161 @@
+/* General container styling */
+.payment-options {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border-radius: 15px;
+    max-width: 600px;
+    margin: 20px auto;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Heading styling */
+  .payment-options h2 {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  
+  /* Offline Payment button */
+  .payment-options button {
+    display: inline-block;
+    padding: 12px 24px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+    background: #6c757d; /* Neutral gray for offline payment */
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    margin-bottom: 30px; /* Space before payment section */
+  }
+  .payment-image {
+    width: 200px; /* Adjust the width as needed */
+    height: auto; /* Maintains aspect ratio */
+}
+  .payment-options button:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  .payment-options button:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+  
+  /* Payment section styling */
+  .online-payment-section {
+    margin-top: 20px;
+    padding: 20px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Subheading */
+  .online-payment-section h3 {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1.5rem;
+    color: #2c3e50;
+    margin-bottom: 15px;
+  }
+  
+  /* Email text */
+  .online-payment-section p {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 20px;
+  }
+  
+  /* Payment methods container */
+  .payment-methods {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+  }
+  
+  /* Payment buttons */
+  .payment-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  }
+  
+  /* Specific styling for QPay */
+  .payment-btn:nth-child(1) {
+    background: #6f42c1; /* Purple for QPay */
+  }
+  
+  .payment-btn:nth-child(1):hover {
+    background: #5a32a3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  .payment-btn:nth-child(1):active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+  
+  /* Specific styling for Paytm */
+  .payment-btn:nth-child(2) {
+    background: #00baf2; /* Blue for Paytm */
+  }
+  
+  .payment-btn:nth-child(2):hover {
+    background: #0098c9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  .payment-btn:nth-child(2):active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+  
+  /* Button images (logos) */
+  .payment-btn img {
+    height: 24px;
+    filter: brightness(0) invert(1); /* White logos for contrast */
+  }
+  
+  /* Responsive design */
+  @media (max-width: 600px) {
+    .payment-options {
+      padding: 20px;
+      margin: 10px;
+    }
+  
+    .payment-options h2 {
+      font-size: 1.5rem;
+    }
+  
+    .online-payment-section h3 {
+      font-size: 1.2rem;
+    }
+  
+    .payment-methods {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .payment-btn {
+      width: 100%;
+      max-width: 300px;
+      justify-content: center;
+    }
+  }

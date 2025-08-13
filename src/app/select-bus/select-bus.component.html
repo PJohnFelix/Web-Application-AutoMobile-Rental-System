@@ -1,0 +1,16 @@
+<div class="container mx-auto px-4 py-8">
+  <h1>Discover Our Premium Fleet</h1>
+  <div class="vehicle-container" *ngFor="let bus of buses">
+    <h2>{{ bus.name }}</h2>
+    <img [src]="bus.image" [alt]="bus.name" class="vehicle-image" />
+    <div class="description">
+      <div class="features">
+        <span class="feature-tag" *ngFor="let feature of bus.features">{{ feature }}</span>
+      </div>
+      <b>Price: {{ bus.price }} per day</b>
+      <div>{{ bus.description }}</div>
+    </div>
+    <button *ngIf="!bus.booked" class="pay-button" (click)="addToCart(bus)">Book Now</button>
+    <button *ngIf="bus.booked" class="pay-button btn-unavailable" disabled>Unavailable</button>
+  </div>
+</div>

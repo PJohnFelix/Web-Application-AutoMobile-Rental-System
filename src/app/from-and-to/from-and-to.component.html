@@ -1,0 +1,56 @@
+<!-- Top Navbar -->
+ <body>
+<div class="navbar" style="display: flex; justify-content: space-between; align-items: center; padding: 10px; background-color: #f0f0f0;">
+  <button type="button" routerLink="/history">History</button>
+
+  <!-- Gmail Dropdown -->
+  <div class="gmail-dropdown" (mouseenter)="toggleLogout()" style="cursor: pointer; position: relative;">
+    <span class="gmail">{{ userEmail }}</span>
+
+    <div class="logout-box" *ngIf="showLogout" style="position: absolute; top: 100%; right: 0; background: white; border: 1px solid #ccc; padding: 5px; z-index: 100;">
+      <button (click)="logout($event)" class="logout-btn">Logout</button>
+    </div>
+  </div>
+
+  
+</div>
+
+<!-- Main Booking Form -->
+<div class="main-content">
+  <div class="container">
+    <h1>Book Your Trip</h1>
+    <form #tripForm="ngForm" (ngSubmit)="validateForm()">
+
+      <label for="from">From:</label>
+      <select id="from" name="from" [(ngModel)]="tripDetails.from" required>
+        <option *ngFor="let location of locations" [value]="location">{{ location }}</option>
+      </select>
+
+      <label for="to">To:</label>
+      <select id="to" name="to" [(ngModel)]="tripDetails.to" required>
+        <option *ngFor="let location of locations" [value]="location">{{ location }}</option>
+      </select>
+
+      <label for="trip_type">Trip Type:</label>
+      <select id="trip_type" name="trip_type" [(ngModel)]="tripDetails.tripType" (change)="toggleDateFields()" required>
+        <option value="single">Single Day</option>
+        <option value="range">Date Range</option>
+      </select>
+
+      <div id="single_date" *ngIf="tripDetails.tripType === 'single'" class="date-fields">
+        <label for="date">Select Date:</label>
+        <input type="date" id="date" name="date" [(ngModel)]="tripDetails.date">
+      </div>
+
+      <div id="range_dates" *ngIf="tripDetails.tripType === 'range'" class="date-fields">
+        <label for="start_date">Start Date:</label>
+        <input type="date" id="start_date" name="start_date" [(ngModel)]="tripDetails.startDate">
+        <label for="end_date">End Date:</label>
+        <input type="date" id="end_date" name="end_date" [(ngModel)]="tripDetails.endDate">
+      </div>
+
+      <button type="submit" class="button">Book Now</button>
+    </form>
+  </div>
+</div>
+</body>
